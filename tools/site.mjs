@@ -1,7 +1,7 @@
-// Сборка сайта ДРАКОН-ГРАФ: site/ + библиотека + шрифты + образцы → _site/ (GitHub Pages, ветка gh-pages)
-// и _site-sc/ — копия для SourceCraft Sites (ветка sajt), где все наши ссылки ведут на SourceCraft (учитель 15.12 23:32).
+// Сборка сайта ДРАКОН-ГРАФ: site/ + библиотека + шрифты + образцы → _site/ (GitHub Pages, ветка gh-pages).
+// Копию для SourceCraft (_site-sc/, ветка sajt) собирает общий ii-komanda tools/sajt-sc.mjs — его зовёт tools/deploy-site.sh (16.12).
 //   node tools/site.mjs
-import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const OUT = '_site';
 execFileSync(process.execPath, ['tools/bundle.mjs'], { stdio: 'inherit' });
@@ -66,41 +66,3 @@ copyFileSync('navyk/drakon-graf-konspekt.zip', `${OUT}/navyk/drakon-graf-konspek
 собратьПолныйФайл();
 собратьКартуСайта();
 console.log('сайт собран в', OUT);
-
-// --- Копия для SourceCraft: наши адреса GitHub → SourceCraft; чужие (remko/waforth, npm) не трогаем ---
-const OUT_SC = '_site-sc';
-const ТЕКСТ = /\.(html|js|mjs|txt|md|xml|json|webmanifest|svg|css)$/;
-
-// наСорсКрафт: текст → тот же текст с адресами и подписями SourceCraft
-function наСорсКрафт(т) {
-  return т
-    .replaceAll('https://scatik146.github.io/', 'https://scatik146.sourcecraft.site/')
-    .replace(/https:\/\/github\.com\/Scatik146\/([\w.-]+)\/(?:blob|tree)\/main\/([^\s"'<>)#?]*)(#[^\s"'<>)]*)?/g,
-      (_, репо, путь, якорь) => `https://sourcecraft.dev/scatik146/${репо}/browse/${путь}?rev=main${якорь ?? ''}`)
-    .replace(/https:\/\/github\.com\/Scatik146\/([\w.-]+?)(?:\.git)?(?:#readme)?(?=[\s"'<>)]|$)/g,
-      (_, репо) => `https://sourcecraft.dev/scatik146/${репо}`)
-    .replaceAll('на GitHub', 'на SourceCraft')
-    .replaceAll('>GitHub<', '>SourceCraft<');
-}
-
-// обойти: папка → список путей всех файлов
-function обойти(папка) {
-  return readdirSync(папка, { withFileTypes: true, recursive: true })
-    .filter(ф => ф.isFile()).map(ф => `${ф.parentPath ?? ф.path}/${ф.name}`);
-}
-
-rmSync(OUT_SC, { recursive: true, force: true });
-cpSync(OUT, OUT_SC, { recursive: true });
-for (const ф of обойти(OUT_SC).filter(ф => ТЕКСТ.test(ф))) writeFileSync(ф, наСорсКрафт(readFileSync(ф, 'utf8')));
-
-// Замок: в копии SourceCraft — ни одного нашего адреса GitHub, в сайте GitHub — ни одного адреса SourceCraft
-function утечки(папка, образец) {
-  return обойти(папка).filter(ф => ТЕКСТ.test(ф) && образец.test(readFileSync(ф, 'utf8')));
-}
-const вSC = утечки(OUT_SC, /github\.com\/Scatik146|scatik146\.github\.io/i);
-const вGH = утечки(OUT, /sourcecraft\./i);
-if (вSC.length || вGH.length) {
-  console.error('ОШИБКА ссылок. GitHub в копии SourceCraft:', вSC, 'SourceCraft в сайте GitHub:', вGH);
-  process.exit(1);
-}
-console.log('копия для SourceCraft собрана в', OUT_SC, '— ссылки проверены');

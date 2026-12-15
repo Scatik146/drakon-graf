@@ -2,10 +2,17 @@
 # Сборка сайта и публикация: _site → ветка gh-pages (GitHub Pages, основной сайт),
 # _site-sc → ветка sajt (SourceCraft Sites: все наши ссылки — на SourceCraft; учитель 15.12 23:32).
 # Зеркало переносит обе ветки на SourceCraft; там сайт берётся из sajt (.sourcecraft/sites.yaml).
-# Если в копиях найдена «чужая» ссылка, tools/site.mjs завершается с ошибкой — ничего не публикуется.
+# Копию _site-sc собирает общий ii-komanda tools/sajt-sc.mjs (16.12; своей копии в site.mjs больше нет).
+# Клон ii-komanda — $II_KOMANDA или ../ii-komanda; нет — временный клон --depth 1.
+# Если в копиях найдена «чужая» ссылка, sajt-sc.mjs завершается с ошибкой — ничего не публикуется.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 node tools/site.mjs
+II="${II_KOMANDA:-../ii-komanda}"
+if [ ! -f "$II/tools/sajt-sc.mjs" ]; then
+  II=$(mktemp -d); git clone -q --depth 1 https://github.com/Scatik146/ii-komanda "$II"
+fi
+node "$II/tools/sajt-sc.mjs" _site _site-sc
 SHA=$(git rev-parse --short HEAD)
 URL=$(git remote get-url origin)
 

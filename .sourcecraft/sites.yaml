@@ -1,5 +1,5 @@
 # SourceCraft Sites: копия сайта GitHub Pages, в которой все наши ссылки ведут на SourceCraft (учитель 15.12 23:32).
-# Копию собирает tools/site.mjs в _site-sc, tools/deploy-site.sh кладёт её в ветку sajt;
+# Копию собирает общий ii-komanda tools/sajt-sc.mjs в _site-sc, tools/deploy-site.sh кладёт её в ветку sajt;
 # зеркало на SourceCraft несёт все ветки (ii-komanda tools/server-rezerv.sh). Настройка действует из main.
 site:
   ref: sajt
