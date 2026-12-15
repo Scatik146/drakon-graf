@@ -25,7 +25,7 @@
 Правил уже много — порог «Prolog окупается» пройден.
 
 ## swipl-wasm лежит рядом (с 15.11.2026)
-Копия пакета `swipl-wasm@8.3.0` (npm) лежит в `lib/`: `swipl-web.js` (191 КБ), `swipl-web.wasm` (2,3 МБ), `swipl-web.data` (1,7 МБ), `LICENSE`. Всего около 4,2 МБ; файлы `swipl-bundle*.js` и версии для Node не брали. Без интернета и без CDN, как Forth. Раньше (14.11) библиотека подключалась с сайта SWI-Prolog на GitHub Pages (`…/npm-swipl-wasm/latest/`). В `index.html` путь `lib/swipl-web.js` и `locateFile` (`.wasm` и `.data` ищутся в `lib/`).
+Копия пакета `swipl-wasm@8.3.1` (npm) лежит в `lib/`: `swipl-web.js` (191 КБ), `swipl-web.wasm` (2,3 МБ), `swipl-web.data` (1,7 МБ), `LICENSE`. Всего около 4,2 МБ; файлы `swipl-bundle*.js` и версии для Node не брали. Без интернета и без CDN, как Forth. Раньше (14.11) библиотека подключалась с сайта SWI-Prolog на GitHub Pages (`…/npm-swipl-wasm/latest/`). В `index.html` путь `lib/swipl-web.js` и `locateFile` (`.wasm` и `.data` ищутся в `lib/`).
 
 ## Копии кода
 `src/parse/parser.js`, `src/parse/lexer.js`, `src/state.js` — копии из корня репозитория на 14.11.2026, только для стенда: сайт публикуется из `site/`, и корневого `src/` на нём нет.
@@ -41,6 +41,6 @@
 Для сравнения: WAForth на том же ноутбуке 15.11 — 240 мс, потому что лежит рядом (`site/experiments/forth/lib/`). Разброс 1214–1690 мс у Prolog — вероятно, сеть: он грузится по интернету. Если положить swipl-wasm рядом, как Forth, цифра станет повторяемой (предложение учителя 15.11; нужен npm-пакет `swipl-wasm` или его файлы, размер надо проверить).
 
 ## Сверка 18.11.2026: версия и таблирование (Марьям)
-- Внутри пакета `swipl-wasm@8.3.0` — **SWI-Prolog 10.1.20** (флаг `version` = 100120). 8.3.0 — версия пакета npm, не Пролога.
+- Внутри пакета `swipl-wasm@8.3.1` — **SWI-Prolog 10.1.20** (флаг `version` = 100120). 8.3.1 — версия пакета npm, не Пролога.
 - Таблирование работает: с `:- table kratno/2.` левая рекурсия (`kratno(X,Y) :- kratno(X,Z), kratno(Z,Y).`) даёт верные ответы; `tnot` с оградой — тоже. Без `table` то же правило упирается в предел шагов (`call_with_inference_limit`).
 - Значит, `prove/2` с ограничением глубины в `graf.pl` — временная заплатка: может обрезать вывод и дать ложное «контрпример не выводится». Смысл режима знаний — таблирование (ii-komanda `pravila/FORTO-PROLOG-BLOKI.md` § 3; итог — `forto-prolog/instrumenty.md` § 3). Перевод `graf.pl` на `:- table` — отдельное задание.
