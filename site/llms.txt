@@ -6,8 +6,6 @@
 
 Авторство: язык ГРАФ — В. Д. Паронджанов; инициатор и участник разработки ГРАФ — Г. А. Гуленков; расширенная версия и программа — С. Н. Веснин. Код — Apache 2.0, документация — CC BY 4.0, с указанием авторства. Независимый проект, не связан с DrakonHub и Drakon.Tech.
 
-Зеркало сайта: https://scatik146.sourcecraft.site/drakon-graf/ — те же файлы, адреса совпадают после домена (scatik146.github.io → scatik146.sourcecraft.site). Исходный код — и на GitHub, и на SourceCraft (ссылки парами).
-
 ## Навык для ИИ
 
 - [Навык «графический конспект ДРАКОН-ГРАФ»](https://scatik146.github.io/drakon-graf/navyk/drakon-graf-konspekt.md): правила языка, порядок работы, образцы, частые ошибки — всё, что нужно нейросети, чтобы писать конспекты
@@ -26,12 +24,12 @@
 
 ## Библиотека
 
-- [README проекта](https://github.com/Scatik146/drakon-graf#readme) · [SourceCraft](https://sourcecraft.dev/scatik146/drakon-graf): подключение на сайт с CDN, Node, плагин markdown-it, командная строка
+- [README проекта](https://github.com/Scatik146/drakon-graf#readme): подключение на сайт с CDN, Node, плагин markdown-it, командная строка
 - [Пакет drakon-graf в npm](https://www.npmjs.com/package/drakon-graf)
-- [Исходный код на GitHub](https://github.com/Scatik146/drakon-graf) · [SourceCraft](https://sourcecraft.dev/scatik146/drakon-graf)
+- [Исходный код на GitHub](https://github.com/Scatik146/drakon-graf)
 
 ## Дополнительно
 
-- [Исследования](https://github.com/Scatik146/drakon-graf/tree/main/docs/research) · [SourceCraft](https://sourcecraft.dev/scatik146/drakon-graf/browse/docs/research?rev=main): разборы книг Паронджанова, ДРАКОН и ГРАФ в паре, Drakon.Tech, КуМир, ГРАФ и Prolog
-- [Редактор «Живой конспект»](https://github.com/Scatik146/zhivoj-konspekt) · [SourceCraft](https://sourcecraft.dev/scatik146/zhivoj-konspekt): md-редактор, в который входит ДРАКОН-ГРАФ
-- [Команда ИИ](https://github.com/Scatik146/ii-komanda) · [SourceCraft](https://sourcecraft.dev/scatik146/ii-komanda): правила и журнал решений для ИИ-помощников проекта
+- [Исследования](https://github.com/Scatik146/drakon-graf/tree/main/docs/research): разборы книг Паронджанова, ДРАКОН и ГРАФ в паре, Drakon.Tech, КуМир, ГРАФ и Prolog
+- [Редактор «Живой конспект»](https://github.com/Scatik146/zhivoj-konspekt): md-редактор, в который входит ДРАКОН-ГРАФ
+- [Команда ИИ](https://github.com/Scatik146/ii-komanda): правила и журнал решений для ИИ-помощников проекта

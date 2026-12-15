@@ -7,5 +7,6 @@ dist/
 /fonts/
 *.tgz
 _site/
+_site-sc/
 __pycache__/
 package-lock.json
