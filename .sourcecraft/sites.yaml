@@ -1,4 +1,5 @@
-# SourceCraft Sites: зеркало сайта GitHub Pages (учитель 15.12 22:29). Сайт собирается tools/deploy-site.sh в ветку gh-pages;
+# SourceCraft Sites: копия сайта GitHub Pages, в которой все наши ссылки ведут на SourceCraft (учитель 15.12 23:32).
+# Копию собирает tools/site.mjs в _site-sc, tools/deploy-site.sh кладёт её в ветку sajt;
 # зеркало на SourceCraft несёт все ветки (ii-komanda tools/server-rezerv.sh). Настройка действует из main.
 site:
-  ref: gh-pages
+  ref: sajt
